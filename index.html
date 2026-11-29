@@ -203,7 +203,7 @@
           </button>
           <button id="sideAddTeamMember" class="flex flex-col items-center justify-center gap-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 py-2.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
             <i data-lucide="user-plus" class="h-4 w-4 text-emerald-400"></i>
-            <span>+ مشرف/موزع</span>
+            <span>+ إضافة موزع</span>
           </button>
         </div>
 
@@ -794,11 +794,60 @@
         </div>
         <span id="towersCountBadge" class="rounded-lg bg-cyan-500/10 border border-cyan-500/25 px-3 py-1.5 text-xs font-medium text-cyan-300">0 أبراج</span>
       </div>
-      <form id="addTowerForm" class="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <form id="addTowerForm" class="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-4">
         <input id="inpTowerName" type="text" required placeholder="اسم البرج" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
-        <input id="inpTowerSector" type="text" required placeholder="القطاع / التردد (مثال: Sector A 5GHz)" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+        <select id="inpTowerModel" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+          <optgroup label="Ubiquiti — Sectors & Stations">
+            <option value="Rocket Prism 5AC Gen2">Rocket Prism 5AC Gen2</option>
+            <option value="Rocket 5AC Lite">Rocket 5AC Lite</option>
+            <option value="Rocket 2AC Prism">Rocket 2AC Prism</option>
+            <option value="Rocket M5 Titanium">Rocket M5 Titanium</option>
+            <option value="Rocket M5">Rocket M5</option>
+            <option value="Rocket M2">Rocket M2</option>
+            <option value="LiteAP AC (LAP-120)">LiteAP AC (LAP-120)</option>
+            <option value="LiteAP GPS (LAP-GPS)">LiteAP GPS (LAP-GPS)</option>
+            <option value="PrismStation 5AC">PrismStation 5AC</option>
+            <option value="IsoStation 5AC">IsoStation 5AC</option>
+            <option value="IsoStation M5">IsoStation M5</option>
+            <option value="Bullet AC">Bullet AC</option>
+            <option value="Bullet M5 HP">Bullet M5 HP</option>
+            <option value="Bullet M2 HP">Bullet M2 HP</option>
+            <option value="لوكو AC (NanoStation 5AC Loco)">لوكو AC (NanoStation 5AC Loco)</option>
+            <option value="نانو ستيشن M5 (NanoStation M5)">نانو ستيشن M5 (NanoStation M5)</option>
+            <option value="نانو ستيشن M2 (NanoStation M2)">نانو ستيشن M2 (NanoStation M2)</option>
+          </optgroup>
+          <optgroup label="KT & LG">
+            <option value="KT 10000">KT 10000</option>
+            <option value="KT 7300">KT 7300</option>
+            <option value="KT 7200">KT 7200</option>
+            <option value="KT 708 (KT-9200)">KT 708 (KT-9200)</option>
+            <option value="KT 704">KT 704</option>
+            <option value="KT 506">KT 506</option>
+            <option value="KT 412">KT 412</option>
+            <option value="KT 410">KT 410</option>
+            <option value="KT 204">KT 204</option>
+            <option value="LG6000 نانو ستيشن">LG6000 نانو ستيشن</option>
+          </optgroup>
+          <optgroup label="MikroTik, Mimosa & Cambium">
+            <option value="MikroTik NetMetal 5">MikroTik NetMetal 5</option>
+            <option value="MikroTik BaseBox 5">MikroTik BaseBox 5</option>
+            <option value="MikroTik BaseBox 2">MikroTik BaseBox 2</option>
+            <option value="Mimosa A5c">Mimosa A5c</option>
+            <option value="Cambium ePMP 3000">Cambium ePMP 3000</option>
+          </optgroup>
+        </select>
+        <select id="inpTowerMode" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-amber-300 focus:border-cyan-500 focus:outline-none">
+          <option value="إرسال">إرسال (AP / قطاع)</option>
+          <option value="استقبال">استقبال (ربط / Backhaul)</option>
+        </select>
+        <select id="inpTowerBand" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-cyan-300 focus:border-cyan-500 focus:outline-none">
+          <option value="5G">5G (5 GHz)</option>
+          <option value="2.4G">2.4G (2.4 GHz)</option>
+        </select>
+        <input id="inpTowerFreq" type="text" required value="5500 MHz" placeholder="التردد (مثال: 5500 MHz)" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+        <input id="inpTowerChannel" type="text" required value="Ch 100 (20MHz)" placeholder="القناة (مثال: Ch 100)" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
         <input id="inpTowerIp" type="text" required placeholder="IP البرج (192.168.10.1)" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
-        <input id="inpTowerCoords" type="text" required placeholder="إحداثيات GPS: 30.0535, 30.9896" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+        <input id="inpTowerCoords" type="text" required placeholder="إحداثيات GPS: 30.911966, 30.485534" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
         <button type="submit" class="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">+ إضافة برج</button>
       </form>
       <div id="towersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-3"></div>
@@ -820,31 +869,45 @@
           <button type="submit" class="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">إرسال</button>
         </form>
 
+
+      </div>
+    </div>
+
+    <!-- Dedicated Distributors View (Separate from Manager Profile) -->
+    <div id="view-distributors" class="hidden space-y-4">
+      <div class="rounded-2xl border border-slate-800 bg-[#0F172A] p-4 sm:p-5">
         <!-- Manager Only: Add & Manage Supervisors & Distributors -->
         <div id="teamManagementBox" class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2">
               <i data-lucide="users" class="h-4 w-4 text-cyan-400"></i>
-              <h3 class="text-sm font-bold text-white">إدارة المشرفين والموزعين (صلاحية المدير)</h3>
+              <h3 class="text-sm font-bold text-white">إضافة وإدارة الموزعين وأرقامهم وصلاحياتهم</h3>
             </div>
-            <span id="teamCountBadge" class="rounded-full bg-cyan-500/15 px-2.5 py-0.5 font-mono-tech text-xs text-cyan-300">0</span>
+            <div class="flex items-center gap-2">
+              <span id="distributorsCountBadge" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">الموزعون: 0</span>
+              <span id="teamCountBadge" class="rounded-full bg-cyan-500/15 px-2.5 py-0.5 font-mono-tech text-xs text-cyan-300">0</span>
+            </div>
           </div>
 
           <div id="teamSupervisorNotice" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
             إضافة أو حذف المشرفين والموزعين متاح في <strong>وضع المدير</strong> فقط.
           </div>
 
-          <form id="addTeamMemberForm" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <input id="inpTeamName" type="text" required placeholder="الاسم الكامل" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
-            <select id="inpTeamRole" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
-              <option value="supervisor">مشرف</option>
-              <option value="distributor">موزع</option>
-            </select>
+          <form id="addTeamMemberForm" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <input id="inpTeamName" type="text" required placeholder="اسم الموزع" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+            <input id="inpTeamPhone" type="tel" required placeholder="رقم هاتف الموزع (مثال: 01012345678)" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
             <input id="inpTeamZone" type="text" required placeholder="المنطقة / القطاع" class="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
             <input id="inpTeamUser" type="text" required placeholder="اسم المستخدم" class="font-mono-tech rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
             <div class="flex gap-2">
-              <input id="inpTeamPass" type="text" required placeholder="كلمة المرور" class="font-mono-tech min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
-              <button type="submit" class="shrink-0 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">إضافة</button>
+              <input id="inpTeamPass" type="text" required placeholder="الرقم السري الخاص به" class="font-mono-tech min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+              <button type="submit" class="shrink-0 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">إضافة</button>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-[11px] text-slate-300">
+              <span class="font-semibold text-cyan-300">صلاحياته الخاصة:</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="permMemberAdd" type="checkbox" checked class="accent-cyan-400" /> إضافة راوتر</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="permMemberEdit" type="checkbox" checked class="accent-cyan-400" /> تشخيص وتعديل الحالة</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="permMemberDist" type="checkbox" checked class="accent-cyan-400" /> مقياس المسافات</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="permMemberDel" type="checkbox" class="accent-rose-400" /> حذف أجهزة</label>
             </div>
           </form>
 
@@ -897,7 +960,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2">
               <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
-              <h3 class="text-sm font-bold text-white">بيانات المدير / الموزع والربط بواتساب</h3>
+              <h3 class="text-sm font-bold text-white">بيانات المدير والربط بواتساب</h3>
             </div>
             <span id="profManagerBadge" class="text-xs text-slate-400"></span>
           </div>
@@ -907,10 +970,7 @@
               <label class="mb-1.5 block text-xs font-medium text-slate-300">اسم المدير</label>
               <input id="inpManagerName" type="text" placeholder="أدخل اسم المدير" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
             </div>
-            <div>
-              <label class="mb-1.5 block text-xs font-medium text-slate-300">اسم الموزع</label>
-              <input id="inpDistributorName" type="text" placeholder="أدخل اسم الموزع" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
-            </div>
+
             <div>
               <label class="mb-1.5 block text-xs font-medium text-slate-300">رقم واتساب المدير الأساسي (1)</label>
               <div class="flex gap-1.5" dir="ltr">
@@ -930,7 +990,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">
               <i data-lucide="save" class="h-3.5 w-3.5"></i>
-              <span>حفظ بيانات المدير والموزع</span>
+              <span>حفظ بيانات المدير</span>
             </button>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="btnSendFaultsWhatsapp" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20">
@@ -1305,35 +1365,64 @@
           <div>
             <label class="mb-1 block text-xs font-medium text-slate-300">نوع / موديل الراوتر</label>
             <select id="inpModel" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
-              <optgroup label="Ubiquiti M2 (2.4 GHz)">
-                <option value="Ubiquiti NanoStation M2">Ubiquiti NanoStation M2</option>
-                <option value="Ubiquiti NanoStation Loco M2">Ubiquiti NanoStation Loco M2</option>
-                <option value="Ubiquiti Bullet M2 HP">Ubiquiti Bullet M2 HP</option>
-                <option value="Ubiquiti PicoStation M2 HP">Ubiquiti PicoStation M2 HP</option>
-                <option value="Ubiquiti Rocket M2">Ubiquiti Rocket M2</option>
-                <option value="Ubiquiti PowerBeam M2 400">Ubiquiti PowerBeam M2 400</option>
+              <optgroup label="Ubiquiti — LiteBeam & LiteAP">
+                <option value="LiteBeam M5">LiteBeam M5</option>
+                <option value="LiteBeam 5AC Gen2">LiteBeam 5AC Gen2</option>
+                <option value="LiteBeam 5AC LR">LiteBeam 5AC LR</option>
+                <option value="LiteAP AC (LAP-120)">LiteAP AC (LAP-120)</option>
+                <option value="LiteAP GPS (LAP-GPS)">LiteAP GPS (LAP-GPS)</option>
               </optgroup>
-              <optgroup label="Ubiquiti M5 & 5AC (5 GHz)">
-                <option value="Ubiquiti LiteBeam M5">Ubiquiti LiteBeam M5</option>
-                <option value="Ubiquiti LiteBeam 5AC Gen2">Ubiquiti LiteBeam 5AC Gen2</option>
-                <option value="Ubiquiti PowerBeam M5">Ubiquiti PowerBeam M5</option>
-                <option value="Ubiquiti PowerBeam 5AC Gen2">Ubiquiti PowerBeam 5AC Gen2</option>
-                <option value="Ubiquiti NanoStation M5">Ubiquiti NanoStation M5</option>
-                <option value="Ubiquiti NanoStation Loco M5">Ubiquiti NanoStation Loco M5</option>
-                <option value="Ubiquiti NanoBeam M5">Ubiquiti NanoBeam M5</option>
-                <option value="Ubiquiti NanoBeam 5AC">Ubiquiti NanoBeam 5AC</option>
-                <option value="Ubiquiti Rocket M5">Ubiquiti Rocket M5</option>
-                <option value="Ubiquiti Bullet M5 HP">Ubiquiti Bullet M5 HP</option>
-                <option value="Ubiquiti Rocket Prism 5AC">Ubiquiti Rocket Prism 5AC</option>
-                <option value="Ubiquiti UniFi AC Mesh (UAP-AC-M)">Ubiquiti UniFi AC Mesh (UAP-AC-M)</option>
+              <optgroup label="Ubiquiti — NanoStation &amp; Loco">
+                <option value="نانو ستيشن M2 (NanoStation M2)">نانو ستيشن M2 (NanoStation M2)</option>
+                <option value="NanoStation Loco M2">NanoStation Loco M2</option>
+                <option value="نانو ستيشن M5 (NanoStation M5)">نانو ستيشن M5 (NanoStation M5)</option>
+                <option value="NanoStation Loco M5">NanoStation Loco M5</option>
+                <option value="NanoStation 5AC">NanoStation 5AC</option>
+                <option value="لوكو AC (NanoStation 5AC Loco)">لوكو AC (NanoStation 5AC Loco)</option>
               </optgroup>
-              <optgroup label="LG & KT (أجهزة LG و KT)">
+              <optgroup label="Ubiquiti — PowerBeam & NanoBeam">
+                <option value="PowerBeam M2 400">PowerBeam M2 400</option>
+                <option value="PowerBeam M5 (300 / 400 / 620)">PowerBeam M5 (300 / 400 / 620)</option>
+                <option value="PowerBeam 2AC 400">PowerBeam 2AC 400</option>
+                <option value="PowerBeam 5AC Gen2">PowerBeam 5AC Gen2</option>
+                <option value="PowerBeam 5AC 500">PowerBeam 5AC 500</option>
+                <option value="PowerBeam 5AC 620">PowerBeam 5AC 620</option>
+                <option value="PowerBeam 5AC ISO">PowerBeam 5AC ISO</option>
+                <option value="NanoBeam M2 13">NanoBeam M2 13</option>
+                <option value="NanoBeam M5 (16 / 19)">NanoBeam M5 (16 / 19)</option>
+                <option value="NanoBeam 2AC 13">NanoBeam 2AC 13</option>
+                <option value="NanoBeam 5AC Gen2">NanoBeam 5AC Gen2</option>
+              </optgroup>
+              <optgroup label="Ubiquiti — Rocket, Station & Bullet">
+                <option value="Rocket M2">Rocket M2</option>
+                <option value="Rocket M5">Rocket M5</option>
+                <option value="Rocket M5 Titanium">Rocket M5 Titanium</option>
+                <option value="Rocket 2AC Prism">Rocket 2AC Prism</option>
+                <option value="Rocket 5AC Lite">Rocket 5AC Lite</option>
+                <option value="Rocket Prism 5AC Gen2">Rocket Prism 5AC Gen2</option>
+                <option value="PrismStation 5AC">PrismStation 5AC</option>
+                <option value="IsoStation M5">IsoStation M5</option>
+                <option value="IsoStation 5AC">IsoStation 5AC</option>
+                <option value="Bullet M2 HP">Bullet M2 HP</option>
+                <option value="Bullet M5 HP">Bullet M5 HP</option>
+                <option value="Bullet AC">Bullet AC</option>
+                <option value="UniFi AC Mesh (UAP-AC-M)">UniFi AC Mesh (UAP-AC-M)</option>
+              </optgroup>
+              <optgroup label="أجهزة KT">
+                <option value="KT 412">KT 412</option>
+                <option value="KT 704">KT 704</option>
+                <option value="KT 708 (KT-9200)">KT 708 (KT-9200)</option>
+                <option value="KT 506">KT 506</option>
+                <option value="KT 410">KT 410</option>
+                <option value="KT 204">KT 204</option>
+                <option value="KT 10000">KT 10000</option>
+                <option value="KT 7200">KT 7200</option>
+                <option value="KT 7300">KT 7300</option>
+              </optgroup>
+              <optgroup label="أجهزة LG">
+                <option value="LG6000 نانو ستيشن">LG6000 نانو ستيشن</option>
                 <option value="LG-Ericsson iPECS Outdoor AP">LG-Ericsson iPECS Outdoor AP</option>
                 <option value="LG Wireless Outdoor CPE">LG Wireless Outdoor CPE</option>
-                <option value="LG Innotek 5GHz Outdoor AP">LG Innotek 5GHz Outdoor AP</option>
-                <option value="KT GiGA WiFi Outdoor AP">KT GiGA WiFi Outdoor AP</option>
-                <option value="KT Wireless Outdoor CPE 5GHz">KT Wireless Outdoor CPE 5GHz</option>
-                <option value="KT Olleh Enterprise AP">KT Olleh Enterprise AP</option>
               </optgroup>
               <optgroup label="MikroTik">
                 <option value="MikroTik LHG 5">MikroTik LHG 5</option>
@@ -1385,6 +1474,47 @@
               <option value="offline">متوقف</option>
             </select>
           </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs font-medium text-slate-300">البرج التابع له</label>
+            <select id="inpRouterTower" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+              <option value="">أقرب برج تلقائيًا</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- RF Specs: Mode (TX/RX), Band (5G / 2.4G), Frequency, Channel -->
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+          <div>
+            <label class="mb-1 block text-[11px] font-medium text-slate-300">نوع الجهاز</label>
+            <select id="inpMode" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-amber-300 font-semibold focus:border-cyan-500 focus:outline-none">
+              <option value="استقبال">استقبال (Station)</option>
+              <option value="إرسال">إرسال (AP)</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-medium text-slate-300">نطاق التردد (Band)</label>
+            <select id="inpBand" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-cyan-300 font-semibold focus:border-cyan-500 focus:outline-none">
+              <option value="5G">5G (5 GHz)</option>
+              <option value="2.4G">2.4G (2.4 GHz)</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-medium text-slate-300">التردد (MHz)</label>
+            <input id="inpFreq" type="text" list="freqSuggestions" value="5500 MHz" placeholder="مثال: 5500 MHz" class="font-mono-tech w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-medium text-slate-300">القناة (Channel)</label>
+            <input id="inpChannel" type="text" value="Ch 100 (20MHz)" placeholder="مثال: Ch 100" class="font-mono-tech w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <datalist id="freqSuggestions">
+            <option value="5180 MHz (Ch 36)"></option>
+            <option value="5500 MHz (Ch 100)"></option>
+            <option value="5660 MHz (Ch 132)"></option>
+            <option value="5745 MHz (Ch 149)"></option>
+            <option value="2412 MHz (Ch 1)"></option>
+            <option value="2437 MHz (Ch 6)"></option>
+            <option value="2462 MHz (Ch 11)"></option>
+          </datalist>
         </div>
 
         <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-2.5">
@@ -1437,13 +1567,16 @@
         </div>
       </div>
 
-      <!-- Role Selection Tabs -->
-      <div class="grid grid-cols-2 gap-2 rounded-xl bg-slate-950 p-1.5 border border-slate-800">
+      <!-- Role Selection Tabs (Manager / Supervisor / Distributor) -->
+      <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-950 p-1.5 border border-slate-800">
         <button type="button" id="loginTabManager" class="rounded-lg bg-cyan-500/20 border border-cyan-500/30 py-2 text-xs font-bold text-cyan-300 transition">
           وضع المدير
         </button>
         <button type="button" id="loginTabSupervisor" class="rounded-lg border border-transparent py-2 text-xs font-medium text-slate-400 transition hover:text-white">
           وضع المشرف
+        </button>
+        <button type="button" id="loginTabDistributor" class="rounded-lg border border-transparent py-2 text-xs font-medium text-slate-400 transition hover:text-white">
+          وضع الموزع
         </button>
       </div>
 
@@ -1480,6 +1613,153 @@
         <input id="inpUnlockPin" type="password" inputmode="numeric" required placeholder="••••" class="font-mono-tech w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-center text-lg tracking-widest text-white focus:border-cyan-500 focus:outline-none" />
         <p id="unlockError" class="hidden text-xs text-rose-400">رمز الـ PIN غير صحيح.</p>
         <button type="submit" class="w-full rounded-xl bg-cyan-500 py-2.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400">فتح اللوحة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tower Devices & Details Modal -->
+  <div id="towerDevicesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-800 bg-[#0F172A] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <div>
+          <h3 id="tdModalTitle" class="text-sm font-bold text-white">أجهزة وتفاصيل البرج</h3>
+          <p id="tdModalSub" class="text-xs text-slate-400"></p>
+        </div>
+        <button id="btnCloseTowerModal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto p-5">
+        <!-- Add Device/AP to this Tower -->
+        <form id="addTowerDeviceForm" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-3">
+          <div class="text-xs font-bold text-cyan-300">+ إضافة جهاز بث / قطاع جديد لهذا البرج</div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <input id="inpTdName" type="text" required placeholder="اسم الجهاز (مثال: قطاع شرق 1)" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+            <input id="inpTdIp" type="text" required placeholder="IP الجهاز (192.168.10.2)" class="font-mono-tech rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+            <input id="inpTdModel" type="text" required value="Rocket Prism 5AC Gen2" placeholder="نوع الجهاز" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+            <div class="flex gap-2">
+              <select id="inpTdMode" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-amber-300">
+                <option value="إرسال">إرسال</option>
+                <option value="استقبال">استقبال</option>
+              </select>
+              <select id="inpTdBand" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-cyan-300">
+                <option value="5G">5G</option>
+                <option value="2.4G">2.4G</option>
+              </select>
+              <input id="inpTdFreq" type="text" value="5500 MHz / Ch 100" placeholder="التردد والقناة" class="font-mono-tech min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+              <button type="submit" class="shrink-0 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400">إضافة</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Tower APs / Sectors List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-white">أجهزة البرج وعناوين الـ IP الخاصة بها</h4>
+            <span id="tdApCount" class="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono-tech text-[11px] text-cyan-300">0</span>
+          </div>
+          <div id="tdApList" class="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-950/50"></div>
+        </div>
+
+        <!-- Connected Client Routers List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-white">أجهزة العملاء المرتبطة بهذا البرج</h4>
+            <span id="tdClientsCount" class="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono-tech text-[11px] text-emerald-300">0</span>
+          </div>
+          <div id="tdClientsList" class="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-950/50"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Distributor Work Details Modal (Maintenance / Follow-up / Installation) -->
+  <div id="distributorWorkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-800 bg-[#0F172A] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <div>
+          <h3 id="dwModalTitle" class="text-sm font-bold text-white">تفاصيل أعمال الموزع</h3>
+          <p id="dwModalSub" class="text-xs text-slate-400"></p>
+        </div>
+        <button id="btnCloseDwModal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 space-y-4 overflow-y-auto p-5">
+        <!-- Summary Counts -->
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3">
+            <div class="text-[11px] text-emerald-300">التركيبات</div>
+            <div id="dwCountInstall" class="font-mono-tech mt-1 text-lg font-bold text-white">0</div>
+          </div>
+          <div class="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3">
+            <div class="text-[11px] text-amber-300">الصيانة</div>
+            <div id="dwCountMaint" class="font-mono-tech mt-1 text-lg font-bold text-white">0</div>
+          </div>
+          <div class="rounded-xl border border-cyan-500/25 bg-cyan-500/10 p-3">
+            <div class="text-[11px] text-cyan-300">المتابعة</div>
+            <div id="dwCountFollow" class="font-mono-tech mt-1 text-lg font-bold text-white">0</div>
+          </div>
+        </div>
+
+        <!-- Log New Work Item -->
+        <form id="addWorkLogForm" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-cyan-300">+ تسجيل عمل جديد للموزع</div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <select id="inpWorkType" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white">
+              <option value="تركيب">تركيب جديد</option>
+              <option value="صيانة">صيانة وعطل</option>
+              <option value="متابعة">متابعة عميل</option>
+            </select>
+            <input id="inpWorkClient" type="text" required placeholder="اسم العميل / الموقع" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+            <div class="flex gap-2">
+              <input id="inpWorkNotes" type="text" placeholder="التفاصيل..." class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+              <button type="submit" class="shrink-0 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400">حفظ</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Work Log List -->
+        <div id="dwLogsList" class="divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-slate-950/50"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Distributor Modal (PIN, Phone, Zone, Permissions) -->
+  <div id="editDistributorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-[#0F172A] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <h3 id="edDistTitle" class="text-sm font-bold text-white">تعديل بيانات وصلاحيات الموزع</h3>
+        <button id="btnCloseEdDist" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <form id="editDistributorForm" class="space-y-3.5 p-5">
+        <div>
+          <label class="mb-1 block text-xs text-slate-300">رقم الهاتف</label>
+          <input id="edDistPhone" type="tel" required class="font-mono-tech w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs text-slate-300">المكان / المنطقة</label>
+          <input id="edDistZone" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs text-amber-300 font-semibold">تغيير الرقم السري للموزع</label>
+          <input id="edDistPass" type="text" required class="font-mono-tech w-full rounded-xl border border-amber-500/40 bg-slate-950 px-3 py-2 text-xs text-amber-200 focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-2 text-xs text-slate-200">
+          <div class="text-[11px] font-bold text-cyan-300">الصلاحيات الممنوحة لهذا الموزع:</div>
+          <label class="flex items-center justify-between cursor-pointer"><span>إضافة راوتر جديد</span><input id="edPermAdd" type="checkbox" class="h-4 w-4 accent-cyan-400" /></label>
+          <label class="flex items-center justify-between cursor-pointer"><span>تشخيص وتعديل حالة الأجهزة</span><input id="edPermEdit" type="checkbox" class="h-4 w-4 accent-cyan-400" /></label>
+          <label class="flex items-center justify-between cursor-pointer"><span>استخدام مقياس المسافات</span><input id="edPermDist" type="checkbox" class="h-4 w-4 accent-cyan-400" /></label>
+          <label class="flex items-center justify-between cursor-pointer"><span>حذف الأجهزة</span><input id="edPermDel" type="checkbox" class="h-4 w-4 accent-rose-400" /></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelEdDist" class="rounded-xl border border-slate-700 px-4 py-2 text-xs text-slate-300 hover:bg-slate-800">إلغاء</button>
+          <button type="submit" class="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400">حفظ التعديلات</button>
+        </div>
       </form>
     </div>
   </div>
@@ -1597,6 +1877,27 @@
       } catch (e) {}
       document.body.removeChild(ta);
     }
+
+    function formatOfflineDuration(r) {
+      if (!r || r.status !== 'offline') return r && r.uptime ? r.uptime : 'متصل';
+      if (!r.offlineSince) return r.uptime || 'متوقف';
+      const diffMs = Math.max(0, Date.now() - r.offlineSince);
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return 'فاصل منذ أقل من دقيقة';
+      if (mins < 60) return `فاصل منذ ${mins} دقيقة`;
+      const hrs = Math.floor(mins / 60);
+      const remMins = mins % 60;
+      if (hrs < 24) return remMins > 0 ? `فاصل منذ ${hrs} س و ${remMins} د` : `فاصل منذ ${hrs} ساعة`;
+      const days = Math.floor(hrs / 24);
+      const remHrs = hrs % 24;
+      return remHrs > 0 ? `فاصل منذ ${days} يوم و ${remHrs} س` : `فاصل منذ ${days} يوم`;
+    }
+
+    setInterval(() => {
+      if (routers.some(r => r.status === 'offline')) {
+        renderTable();
+      }
+    }, 30000);
 
     function getStatusMeta(status) {
       if (status === 'online') {
@@ -1761,12 +2062,16 @@
         });
 
         list.forEach(r => {
-          let nearest = TOWERS_DATA[0];
-          let minD = haversineMeters(r.lat, r.lng, nearest.lat, nearest.lng);
-          TOWERS_DATA.slice(1).forEach(t => {
-            const d = haversineMeters(r.lat, r.lng, t.lat, t.lng);
-            if (d < minD) { minD = d; nearest = t; }
-          });
+          let nearest = r.towerId ? TOWERS_DATA.find(t => t.id === r.towerId) : null;
+          if (!nearest) {
+            nearest = TOWERS_DATA[0];
+            let minD = haversineMeters(r.lat, r.lng, nearest.lat, nearest.lng);
+            TOWERS_DATA.slice(1).forEach(t => {
+              const d = haversineMeters(r.lat, r.lng, t.lat, t.lng);
+              if (d < minD) { minD = d; nearest = t; }
+            });
+          }
+          const minD = haversineMeters(r.lat, r.lng, nearest.lat, nearest.lng);
           const meta = getStatusMeta(r.status);
           const deg = calcBearing(r.lat, r.lng, nearest.lat, nearest.lng);
           const line = L.polyline([[r.lat, r.lng], [nearest.lat, nearest.lng]], {
@@ -1828,7 +2133,7 @@
         emptyState.classList.add('hidden');
         mobileCards.innerHTML = list.map(r => {
           const meta = getStatusMeta(r.status);
-          const signalText = r.status === 'offline' ? 'غير متصل' : `${r.signal} dBm • ${r.ping} ms`;
+          const signalText = r.status === 'offline' ? formatOfflineDuration(r) : `${r.signal} dBm • ${r.ping} ms`;
           return `
             <div data-row-id="${r.id}" class="p-4 space-y-3 cursor-pointer active:bg-slate-800/60 ${selectedRouterId === r.id ? 'bg-cyan-500/10' : ''}">
               <div class="flex items-start justify-between gap-2">
@@ -1836,7 +2141,7 @@
                   <span class="pulse-dot ${meta.pulseClass} shrink-0"></span>
                   <div class="min-w-0">
                     <div class="truncate text-sm font-bold text-white">${r.name}</div>
-                    <div class="text-[11px] text-slate-400">${r.model}${r.phone ? ` • <span class="font-mono-tech text-cyan-300/80">${r.phone}</span>` : ''}</div>
+                    <div class="text-[11px] text-slate-400">${r.model}${r.mode ? ` • <span class="text-amber-300">${r.mode}</span>` : ''}${r.band ? ` • <span class="font-mono-tech text-emerald-300">${r.band}</span>` : ''}${r.freq ? ` <span class="font-mono-tech text-slate-400">(${r.freq}${r.channel ? ' / ' + r.channel : ''})</span>` : ''}${r.phone ? ` • <span class="font-mono-tech text-cyan-300/80">${r.phone}</span>` : ''}</div>
                   </div>
                 </div>
                 <span class="shrink-0 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${meta.badgeClass}">${meta.label}</span>
@@ -1883,7 +2188,7 @@
 
         tbody.innerHTML = list.map(r => {
           const meta = getStatusMeta(r.status);
-          const signalText = r.status === 'offline' ? 'غير متصل' : `${r.signal} dBm • ${r.ping} ms`;
+          const signalText = r.status === 'offline' ? formatOfflineDuration(r) : `${r.signal} dBm • ${r.ping} ms`;
           const isSelected = selectedRouterId === r.id;
           return `
             <tr data-row-id="${r.id}" class="cursor-pointer transition hover:bg-slate-800/50 ${isSelected ? 'bg-cyan-500/10' : ''}">
@@ -1892,7 +2197,7 @@
                   <span class="pulse-dot ${meta.pulseClass} shrink-0"></span>
                   <div>
                     <div class="font-semibold text-white">${r.name}</div>
-                    <div class="text-[11px] text-slate-400">${r.model}${r.phone ? ` • <span class="font-mono-tech text-cyan-300/80">${r.phone}</span>` : ''}</div>
+                    <div class="text-[11px] text-slate-400">${r.model}${r.mode ? ` • <span class="text-amber-300">${r.mode}</span>` : ''}${r.band ? ` • <span class="font-mono-tech text-emerald-300">${r.band}</span>` : ''}${r.freq ? ` <span class="font-mono-tech text-slate-400">(${r.freq}${r.channel ? ' / ' + r.channel : ''})</span>` : ''}${r.phone ? ` • <span class="font-mono-tech text-cyan-300/80">${r.phone}</span>` : ''}</div>
                   </div>
                 </div>
               </td>
@@ -1978,7 +2283,7 @@
       document.getElementById('diagIp').textContent = r.ip;
       const noiseVal = r.noise ?? (r.status === 'warning' ? -82 : -92);
       const snrVal = r.status === 'offline' ? 0 : Math.max(0, r.signal - noiseVal);
-      document.getElementById('diagSignal').textContent = r.status === 'offline' ? 'غير متصل (0 ms)' : `${r.signal} dBm • تشويش ${noiseVal} dBm (SNR ${snrVal} dB)`;
+      document.getElementById('diagSignal').textContent = r.status === 'offline' ? formatOfflineDuration(r) : `${r.signal} dBm • تشويش ${noiseVal} dBm (SNR ${snrVal} dB)`;
       document.getElementById('diagUptime').textContent = r.uptime;
 
       const hintBox = document.getElementById('diagHintBox');
@@ -2392,12 +2697,14 @@
         const nextStatus = btn.dataset.setStatus;
         r.status = nextStatus;
         if (nextStatus === 'online') {
+          r.offlineSince = null;
           r.signal = -55;
           r.ping = 5;
           r.uptime = 'متصل الآن';
           r.hint = 'تمت استعادة الاتصال بنجاح والإشارة ضمن النطاق الممتاز.';
           r.steps = ['راقب استقرار الاتصال خلال الـ 15 دقيقة القادمة.'];
         } else if (nextStatus === 'warning') {
+          r.offlineSince = null;
           r.signal = -76;
           r.ping = 36;
           r.hint = 'الإشارة ضعيفة (-76 dBm)؛ يُنصح بمراجعة توجيه الهوائي وتقليل التشويش.';
@@ -2405,7 +2712,8 @@
         } else {
           r.signal = -99;
           r.ping = 0;
-          r.uptime = 'متوقف الآن';
+          r.offlineSince = r.offlineSince || Date.now();
+          r.uptime = formatOfflineDuration(r);
           r.hint = 'الراوتر غير مستجيب للـ Ping؛ تحقّق من كهرباء الـ PoE وكابل الشبكة.';
           r.steps = ['تأكد من لمبة محوّل PoE.', 'افحص كابل الشبكة RJ45 من الطرفين.'];
         }
@@ -2489,7 +2797,14 @@
 
     // Add Router Modal
     const addModal = document.getElementById('addModal');
+    function populateRouterTowerSelect() {
+      const sel = document.getElementById('inpRouterTower');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">أقرب برج تلقائيًا</option>' + TOWERS_DATA.map(t => `<option value="${t.id}">${t.name} (${t.ip})</option>`).join('');
+    }
+
     document.getElementById('btnOpenAdd').addEventListener('click', () => {
+      populateRouterTowerSelect();
       document.getElementById('formError').classList.add('hidden');
       addModal.classList.remove('hidden');
       addModal.classList.add('flex');
@@ -2507,6 +2822,11 @@
       const model = document.getElementById('inpModel').value;
       const ip = document.getElementById('inpIp').value.trim();
       const phone = document.getElementById('inpPhone').value.trim();
+      const mode = document.getElementById('inpMode').value;
+      const band = document.getElementById('inpBand').value;
+      const freq = document.getElementById('inpFreq').value.trim();
+      const channel = document.getElementById('inpChannel').value.trim();
+      const towerId = document.getElementById('inpRouterTower').value;
       const status = document.getElementById('inpStatus').value;
       const lat = parseFloat(document.getElementById('inpLat').value);
       const lng = parseFloat(document.getElementById('inpLng').value);
@@ -2529,13 +2849,19 @@
         name,
         phone,
         model,
+        mode,
+        band,
+        freq,
+        channel,
+        towerId,
         ip,
         lat,
         lng,
         status,
         signal: status === 'online' ? -54 : status === 'warning' ? -76 : -99,
         ping: status === 'online' ? 5 : status === 'warning' ? 35 : 0,
-        uptime: status === 'offline' ? 'متوقف منذ لحظات' : 'متصل الآن',
+        offlineSince: status === 'offline' ? Date.now() : null,
+        uptime: status === 'offline' ? 'فاصل منذ لحظات' : 'متصل الآن',
         hint: status === 'offline'
           ? 'الراوتر غير مستجيب؛ تأكد من تغذية الـ PoE وكابل الشبكة.'
           : status === 'warning'
@@ -2559,7 +2885,7 @@
 
     // Export CSV
     document.getElementById('btnExportCsv').addEventListener('click', () => {
-      const headers = ['id', 'name', 'model', 'ip', 'lat', 'lng', 'status', 'signal', 'noise', 'ping', 'hint'];
+      const headers = ['id', 'name', 'phone', 'model', 'mode', 'band', 'freq', 'channel', 'ip', 'lat', 'lng', 'status', 'signal', 'noise', 'ping', 'hint'];
       const rows = routers.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2637,29 +2963,36 @@
       }
       grid.innerHTML = TOWERS_DATA.map(t => {
         const isWarn = t.status === 'warning';
+        const aps = Array.isArray(t.devices) ? t.devices : [{ id: 'main', name: t.name + ' (الرئيسي)', model: t.model || 'Base Station', ip: t.ip, band: t.band || '5G', freq: `${t.freq || ''} ${t.channel || ''}`.trim() }];
+        const linkedClients = getClientsForTower(t);
         return `
           <div class="rounded-2xl border border-slate-800 bg-[#0F172A] p-4 space-y-3">
-            <div class="flex items-start justify-between">
+            <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="pulse-dot ${isWarn ? 'pulse-warning' : 'pulse-online'}"></span>
                 <div>
                   <h3 class="text-xs font-bold text-white">${t.name}</h3>
-                  <p class="text-[11px] text-slate-400">${t.sector}</p>
+                  <p class="text-[11px] text-slate-400">${t.model || ''} ${t.mode ? `• <span class="text-amber-300">${t.mode}</span>` : ''} ${t.band ? `• <span class="font-mono-tech text-emerald-300">${t.band}</span>` : ''} ${t.freq ? `(${t.freq})` : ''}</p>
                 </div>
               </div>
               <span class="font-mono-tech text-[11px] text-cyan-300">${t.ip}</span>
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div class="rounded-lg bg-slate-900/80 p-2.5 border border-slate-800">
-                <span class="text-[10px] text-slate-400">نسبة التحميل</span>
-                <div class="font-mono-tech font-bold text-white">${t.load}%</div>
+                <span class="text-[10px] text-slate-400">أجهزة البرج (IPs)</span>
+                <div class="font-mono-tech font-bold text-cyan-300">${aps.length}</div>
               </div>
               <div class="rounded-lg bg-slate-900/80 p-2.5 border border-slate-800">
-                <span class="text-[10px] text-slate-400">راوترات مرتبطة</span>
-                <div class="font-mono-tech font-bold text-cyan-400">${t.clients}</div>
+                <span class="text-[10px] text-slate-400">راوترات العملاء</span>
+                <div class="font-mono-tech font-bold text-emerald-400">${linkedClients.length}</div>
               </div>
             </div>
-            <div class="text-[11px] text-slate-400 font-mono-tech">GPS: ${t.coords}</div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[10px] text-slate-400 font-mono-tech truncate">GPS: ${t.coords}</span>
+              <button data-open-tower-id="${t.id}" class="shrink-0 rounded-lg bg-cyan-500/15 border border-cyan-500/30 px-3 py-1.5 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/25">
+                عرض الأجهزة والتفاصيل
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2707,6 +3040,7 @@
         ['view-permissions', nav === 'permissions'],
         ['view-towers', nav === 'towers'],
         ['view-messages', nav === 'messages'],
+        ['view-distributors', nav === 'distributors'],
         ['view-profile', nav === 'profile'],
         ['view-settings', nav === 'settings']
       ];
@@ -2742,6 +3076,8 @@
         renderTowers();
       } else if (nav === 'messages') {
         renderMessages();
+      } else if (nav === 'distributors') {
+        renderTeamMembers();
       } else if (nav === 'profile') {
         document.getElementById('profTotal').textContent = routers.length;
         document.getElementById('profAlerts').textContent = routers.filter(r => r.status !== 'online').length;
@@ -2759,10 +3095,27 @@
       document.getElementById('sidebarBackdrop').classList.add('hidden');
     }
 
+    document.getElementById('inpBand').addEventListener('change', e => {
+      const is24 = e.target.value === '2.4G';
+      document.getElementById('inpFreq').value = is24 ? '2437 MHz' : '5500 MHz';
+      document.getElementById('inpChannel').value = is24 ? 'Ch 6 (20MHz)' : 'Ch 100 (20MHz)';
+    });
+
+    document.getElementById('inpTowerBand').addEventListener('change', e => {
+      const is24 = e.target.value === '2.4G';
+      document.getElementById('inpTowerFreq').value = is24 ? '2437 MHz' : '5500 MHz';
+      document.getElementById('inpTowerChannel').value = is24 ? 'Ch 6 (20MHz)' : 'Ch 100 (20MHz)';
+    });
+
     document.getElementById('addTowerForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('inpTowerName').value.trim();
-      const sector = document.getElementById('inpTowerSector').value.trim();
+      const model = document.getElementById('inpTowerModel').value;
+      const mode = document.getElementById('inpTowerMode').value;
+      const band = document.getElementById('inpTowerBand').value;
+      const freq = document.getElementById('inpTowerFreq').value.trim();
+      const channel = document.getElementById('inpTowerChannel').value.trim();
+      const sector = `${band} • ${freq} (${channel})`;
       const ip = document.getElementById('inpTowerIp').value.trim();
       const parts = document.getElementById('inpTowerCoords').value.split(/[,\s]+/).map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
       if (parts.length < 2) {
@@ -2772,8 +3125,16 @@
       TOWERS_DATA.push({
         id: 't_' + Date.now(),
         name,
+        model,
+        mode,
+        band,
+        freq,
+        channel,
         sector,
         ip,
+        devices: [
+          { id: 'ap_' + Date.now(), name: `${name} - الرئيسي`, model, mode, ip, band, freq: `${freq} / ${channel}` }
+        ],
         status: 'online',
         load: 0,
         clients: 0,
@@ -2799,6 +3160,7 @@
 
     document.getElementById('sideAddRouter').addEventListener('click', () => {
       closeMobileSidebar();
+      populateRouterTowerSelect();
       document.getElementById('formError').classList.add('hidden');
       addModal.classList.remove('hidden');
       addModal.classList.add('flex');
@@ -2807,13 +3169,11 @@
     document.getElementById('sideAddTeamMember').addEventListener('click', () => {
       closeMobileSidebar();
       if (currentRole !== 'manager') {
-        showToast('إضافة موزع أو مشرف متاحة في وضع المدير فقط');
+        showToast('إضافة الموزعين متاحة في وضع المدير فقط');
         return;
       }
-      switchView('profile');
+      switchView('distributors');
       setTimeout(() => {
-        const box = document.getElementById('teamManagementBox');
-        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
         const inp = document.getElementById('inpTeamName');
         if (inp) inp.focus();
       }, 150);
@@ -2957,8 +3317,7 @@
 
     function renderProfileManager() {
       document.getElementById('inpManagerName').value = managerProfile.managerName || '';
-      document.getElementById('inpDistributorName').value = managerProfile.distributorName || '';
-      document.getElementById('inpWhatsappCountryCode').value = managerProfile.countryCode || '20';
+            document.getElementById('inpWhatsappCountryCode').value = managerProfile.countryCode || '20';
       document.getElementById('inpManagerWhatsapp').value = managerProfile.whatsapp || '';
       document.getElementById('inpWhatsappCountryCode2').value = managerProfile.countryCode2 || '20';
       document.getElementById('inpManagerWhatsapp2').value = managerProfile.whatsapp2 || '';
@@ -2981,8 +3340,7 @@
       }
       managerProfile = {
         managerName: document.getElementById('inpManagerName').value.trim(),
-        distributorName: document.getElementById('inpDistributorName').value.trim(),
-        countryCode: document.getElementById('inpWhatsappCountryCode').value,
+                countryCode: document.getElementById('inpWhatsappCountryCode').value,
         whatsapp: document.getElementById('inpManagerWhatsapp').value.trim(),
         countryCode2: document.getElementById('inpWhatsappCountryCode2').value,
         whatsapp2: document.getElementById('inpManagerWhatsapp2').value.trim()
@@ -3642,7 +4000,7 @@
     // Manager Mode & Supervisor Mode
     let currentRole = 'manager'; // 'manager' | 'supervisor'
 
-    function setRole(role) {
+    function setRole(role, isDistributorAccount = false) {
       currentRole = role;
       const isMgr = role === 'manager';
 
@@ -3662,7 +4020,7 @@
       document.getElementById('roleSubText').textContent = isMgr ? 'تحكم كامل بالشبكة' : 'مقيد: لا يمكن الحذف أو تغيير PIN';
 
       const badge = document.getElementById('headerRoleBadge');
-      badge.textContent = isMgr ? 'وضع المدير' : 'وضع المشرف';
+      badge.textContent = isMgr ? 'وضع المدير' : (isDistributorAccount ? 'وضع الموزع' : 'وضع المشرف');
       badge.className = isMgr
         ? 'inline-flex items-center rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300 border border-cyan-500/30'
         : 'inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-500/30';
@@ -3686,21 +4044,33 @@
 
     function selectLoginTab(role) {
       selectedLoginRole = role;
-      const isMgr = role === 'manager';
-      document.getElementById('loginTabManager').className = isMgr
-        ? 'rounded-lg bg-cyan-500/20 border border-cyan-500/30 py-2 text-xs font-bold text-cyan-300 transition'
-        : 'rounded-lg border border-transparent py-2 text-xs font-medium text-slate-400 transition hover:text-white';
-      document.getElementById('loginTabSupervisor').className = !isMgr
-        ? 'rounded-lg bg-amber-500/20 border border-amber-500/30 py-2 text-xs font-bold text-amber-300 transition'
-        : 'rounded-lg border border-transparent py-2 text-xs font-medium text-slate-400 transition hover:text-white';
-      document.getElementById('inpLoginUser').value = isMgr ? 'admin' : 'supervisor';
+      const tabStyles = {
+        manager: ['loginTabManager', 'bg-cyan-500/20 border-cyan-500/30 text-cyan-300'],
+        supervisor: ['loginTabSupervisor', 'bg-amber-500/20 border-amber-500/30 text-amber-300'],
+        distributor: ['loginTabDistributor', 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300']
+      };
+      Object.entries(tabStyles).forEach(([k, [id, activeCls]]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = k === role
+          ? `rounded-lg border py-2 text-xs font-bold transition ${activeCls}`
+          : 'rounded-lg border border-transparent py-2 text-xs font-medium text-slate-400 transition hover:text-white';
+      });
+      document.getElementById('inpLoginUser').value = role === 'manager' ? 'admin' : role === 'supervisor' ? 'supervisor' : '';
       document.getElementById('inpLoginPass').value = '';
-      document.getElementById('inpLoginPass').focus();
+      if (role === 'distributor') {
+        document.getElementById('inpLoginUser').focus();
+      } else {
+        document.getElementById('inpLoginPass').focus();
+      }
       document.getElementById('loginError').classList.add('hidden');
     }
 
     document.getElementById('loginTabManager').addEventListener('click', () => selectLoginTab('manager'));
     document.getElementById('loginTabSupervisor').addEventListener('click', () => selectLoginTab('supervisor'));
+    document.getElementById('loginTabDistributor').addEventListener('click', () => selectLoginTab('distributor'));
+
+    let loggedMemberPerms = null;
 
     document.getElementById('loginForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -3711,8 +4081,10 @@
       const validManager = selectedLoginRole === 'manager' && (user === 'admin' || user === 'manager') && pass === securityPin;
       const matchedTeamSup = teamMembers.find(m => m.role === 'supervisor' && m.username.toLowerCase() === user && m.password === pass);
       const validSupervisor = selectedLoginRole === 'supervisor' && (((user === 'supervisor' || user === 'sup') && pass === '0000') || Boolean(matchedTeamSup));
+      const matchedDist = teamMembers.find(m => m.role === 'distributor' && m.username.toLowerCase() === user && m.password === pass);
+      const validDistributor = selectedLoginRole === 'distributor' && Boolean(matchedDist);
 
-      if (!validManager && !validSupervisor) {
+      if (!validManager && !validSupervisor && !validDistributor) {
         errEl.classList.remove('hidden');
         return;
       }
@@ -3721,8 +4093,10 @@
       try { localStorage.setItem(SESSION_KEY, selectedLoginRole); } catch (ex) {}
       document.getElementById('loginModal').classList.add('hidden');
       document.getElementById('loginModal').classList.remove('flex');
-      loggedSupervisorName = matchedTeamSup ? `${matchedTeamSup.name} (${matchedTeamSup.zone})` : '';
-      setRole(selectedLoginRole);
+      const activeMember = matchedTeamSup || matchedDist;
+      loggedSupervisorName = activeMember ? `${activeMember.name} (${activeMember.zone})` : '';
+      loggedMemberPerms = activeMember && activeMember.perms ? activeMember.perms : null;
+      setRole(selectedLoginRole === 'distributor' ? 'supervisor' : selectedLoginRole, selectedLoginRole === 'distributor');
       setTimeout(() => map.invalidateSize(), 150);
     });
 
@@ -3770,6 +4144,9 @@
 
       formEl.classList.toggle('hidden', !isMgr);
       noticeEl.classList.toggle('hidden', isMgr);
+      const distCount = teamMembers.filter(m => m.role === 'distributor').length;
+      const distBadge = document.getElementById('distributorsCountBadge');
+      if (distBadge) distBadge.textContent = `الموزعون: ${distCount}`;
       document.getElementById('teamCountBadge').textContent = teamMembers.length;
 
       if (teamMembers.length === 0) {
@@ -3779,20 +4156,94 @@
 
       listEl.innerHTML = teamMembers.map(m => {
         const isSup = m.role === 'supervisor';
+        const logs = Array.isArray(m.workLogs) ? m.workLogs : [];
+        const cInstall = logs.filter(l => l.type === 'تركيب').length;
+        const cMaint = logs.filter(l => l.type === 'صيانة').length;
+        const cFollow = logs.filter(l => l.type === 'متابعة').length;
         return `
-          <div class="flex flex-wrap items-center justify-between gap-3 p-3">
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="rounded-md px-2 py-0.5 text-[10px] font-semibold ${isSup ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'}">${isSup ? 'مشرف' : 'موزع'}</span>
                 <span class="text-xs font-bold text-white">${m.name}</span>
+                ${m.phone ? `<a href="tel:${m.phone}" class="font-mono-tech text-[11px] text-emerald-300 hover:underline">📞 ${m.phone}</a>` : ''}
               </div>
-              <div class="text-[11px] text-slate-400">${m.zone} • <span class="font-mono-tech text-slate-300">${m.username}</span></div>
+              <div class="text-[11px] text-slate-400">${m.zone} • دخول: <span class="font-mono-tech text-slate-300">${m.username}</span> • رقم سري: <span class="font-mono-tech text-amber-300">${m.password}</span></div>
+              <div class="flex flex-wrap gap-2 pt-0.5 text-[10px]">
+                <span class="rounded bg-emerald-500/10 px-2 py-0.5 text-emerald-300">تركيب: ${cInstall}</span>
+                <span class="rounded bg-amber-500/10 px-2 py-0.5 text-amber-300">صيانة: ${cMaint}</span>
+                <span class="rounded bg-cyan-500/10 px-2 py-0.5 text-cyan-300">متابعة: ${cFollow}</span>
+              </div>
             </div>
-            ${isMgr ? `<button type="button" data-del-member="${m.id}" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20">حذف</button>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-work-member="${m.id}" class="rounded-lg bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/25">تفاصيل الأعمال</button>
+              ${isMgr ? `<button type="button" data-edit-member="${m.id}" class="rounded-lg bg-amber-500/15 border border-amber-500/30 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/25">الرقم السري والصلاحيات</button>` : ''}
+              ${isMgr ? `<button type="button" data-del-member="${m.id}" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-[11px] text-rose-300 hover:bg-rose-500/20">حذف</button>` : ''}
+            </div>
           </div>
         `;
       }).join('');
     }
+
+    let activeWorkMemberId = null;
+    function openDistributorWorkModal(memberId) {
+      const m = teamMembers.find(x => x.id === memberId);
+      if (!m) return;
+      activeWorkMemberId = memberId;
+      if (!Array.isArray(m.workLogs)) m.workLogs = [];
+
+      document.getElementById('dwModalTitle').textContent = `تفاصيل أعمال: ${m.name}`;
+      document.getElementById('dwModalSub').textContent = `${m.role === 'distributor' ? 'موزع' : 'مشرف'} • ${m.zone}${m.phone ? ' • ' + m.phone : ''}`;
+      document.getElementById('dwCountInstall').textContent = m.workLogs.filter(l => l.type === 'تركيب').length;
+      document.getElementById('dwCountMaint').textContent = m.workLogs.filter(l => l.type === 'صيانة').length;
+      document.getElementById('dwCountFollow').textContent = m.workLogs.filter(l => l.type === 'متابعة').length;
+
+      const listEl = document.getElementById('dwLogsList');
+      listEl.innerHTML = m.workLogs.length === 0
+        ? '<div class="p-4 text-center text-xs text-slate-500">لا توجد أعمال مسجلة لهذا الموزع بعد.</div>'
+        : m.workLogs.map(log => {
+            const badgeCol = log.type === 'تركيب' ? 'bg-emerald-500/15 text-emerald-300' : log.type === 'صيانة' ? 'bg-amber-500/15 text-amber-300' : 'bg-cyan-500/15 text-cyan-300';
+            return `
+              <div class="flex items-start justify-between gap-2 p-3 text-xs">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="rounded px-2 py-0.5 text-[10px] font-semibold ${badgeCol}">${log.type}</span>
+                    <span class="font-bold text-white">${log.client}</span>
+                  </div>
+                  ${log.notes ? `<p class="mt-1 text-[11px] text-slate-300">${log.notes}</p>` : ''}
+                </div>
+                <span class="shrink-0 font-mono-tech text-[10px] text-slate-500">${log.time}</span>
+              </div>
+            `;
+          }).join('');
+
+      const modal = document.getElementById('distributorWorkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    document.getElementById('btnCloseDwModal').addEventListener('click', () => {
+      document.getElementById('distributorWorkModal').classList.add('hidden');
+      document.getElementById('distributorWorkModal').classList.remove('flex');
+    });
+
+    document.getElementById('addWorkLogForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const m = teamMembers.find(x => x.id === activeWorkMemberId);
+      if (!m) return;
+      if (!Array.isArray(m.workLogs)) m.workLogs = [];
+      const type = document.getElementById('inpWorkType').value;
+      const client = document.getElementById('inpWorkClient').value.trim();
+      const notes = document.getElementById('inpWorkNotes').value.trim();
+      const time = new Date().toLocaleString('ar-EG-u-nu-latn', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      m.workLogs.unshift({ id: 'wl_' + Date.now(), type, client, notes, time });
+      saveTeamMembers();
+      e.target.reset();
+      renderTeamMembers();
+      openDistributorWorkModal(m.id);
+      showToast('تم تسجيل العمل في سجل الموزع');
+    });
 
     document.getElementById('addTeamMemberForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -3801,7 +4252,8 @@
         return;
       }
       const name = document.getElementById('inpTeamName').value.trim();
-      const role = document.getElementById('inpTeamRole').value;
+      const phone = document.getElementById('inpTeamPhone').value.trim();
+      const role = 'distributor';
       const zone = document.getElementById('inpTeamZone').value.trim();
       const username = document.getElementById('inpTeamUser').value.trim();
       const password = document.getElementById('inpTeamPass').value.trim();
@@ -3811,7 +4263,13 @@
         return;
       }
 
-      teamMembers.unshift({ id: 'tm_' + Date.now(), name, role, zone, username, password });
+      const perms = {
+        canAdd: document.getElementById('permMemberAdd').checked,
+        canEdit: document.getElementById('permMemberEdit').checked,
+        canDist: document.getElementById('permMemberDist').checked,
+        canDelete: document.getElementById('permMemberDel').checked
+      };
+      teamMembers.unshift({ id: 'tm_' + Date.now(), name, phone, role, zone, username, password, perms, workLogs: [] });
       saveTeamMembers();
       e.target.reset();
       renderTeamMembers();
@@ -3819,6 +4277,16 @@
     });
 
     document.getElementById('teamMembersList').addEventListener('click', e => {
+      const workBtn = e.target.closest('[data-work-member]');
+      if (workBtn) {
+        openDistributorWorkModal(workBtn.dataset.workMember);
+        return;
+      }
+      const editBtn = e.target.closest('[data-edit-member]');
+      if (editBtn) {
+        openEditDistributorModal(editBtn.dataset.editMember);
+        return;
+      }
       const btn = e.target.closest('[data-del-member]');
       if (!btn) return;
       if (currentRole !== 'manager') {
@@ -4402,6 +4870,178 @@
 
     updateDeviceBadge();
     window.addEventListener('resize', updateDeviceBadge);
+
+    // Tower Devices & Linked Clients Modal
+    let activeTowerId = null;
+
+    function getClientsForTower(tower) {
+      return routers.filter(r => {
+        if (r.towerId) return r.towerId === tower.id;
+        if (TOWERS_DATA.length === 0) return false;
+        let nearest = TOWERS_DATA[0];
+        let minD = haversineMeters(r.lat, r.lng, nearest.lat, nearest.lng);
+        TOWERS_DATA.slice(1).forEach(t => {
+          const d = haversineMeters(r.lat, r.lng, t.lat, t.lng);
+          if (d < minD) { minD = d; nearest = t; }
+        });
+        return nearest.id === tower.id;
+      });
+    }
+
+    function openTowerDevicesModal(towerId) {
+      const t = TOWERS_DATA.find(x => x.id === towerId);
+      if (!t) return;
+      activeTowerId = towerId;
+      if (!Array.isArray(t.devices)) {
+        t.devices = [{ id: 'ap_main_' + t.id, name: `${t.name} - الرئيسي`, model: t.model || 'Base Station', ip: t.ip, band: t.band || '5G', freq: `${t.freq || ''} ${t.channel || ''}`.trim() }];
+      }
+
+      document.getElementById('tdModalTitle').textContent = `تفاصيل وأجهزة برج: ${t.name}`;
+      document.getElementById('tdModalSub').textContent = `GPS: ${t.coords}`;
+      document.getElementById('tdApCount').textContent = t.devices.length;
+
+      document.getElementById('tdApList').innerHTML = t.devices.map(ap => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+          <div>
+            <div class="font-bold text-white">${ap.name}</div>
+            <div class="text-[11px] text-slate-400">${ap.model} • <span class="text-amber-300">${ap.mode || 'إرسال'}</span> • <span class="text-emerald-300 font-mono-tech">${ap.band}</span> (${ap.freq})</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono-tech rounded-md bg-slate-900 px-2 py-1 text-[11px] text-cyan-300 border border-slate-800">${ap.ip}</span>
+            <a href="${getRouterAccessUrl(ap.ip)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/25">فتح ↗</a>
+            ${t.devices.length > 1 ? `<button type="button" data-del-ap="${ap.id}" class="rounded-lg border border-rose-500/30 px-2 py-1 text-[11px] text-rose-400 hover:bg-rose-500/10">حذف</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const clients = getClientsForTower(t);
+      document.getElementById('tdClientsCount').textContent = clients.length;
+      document.getElementById('tdClientsList').innerHTML = clients.length === 0
+        ? '<div class="p-4 text-center text-xs text-slate-500">لا يوجد عملاء مرتبطون بهذا البرج حاليًا.</div>'
+        : clients.map(c => {
+            const meta = getStatusMeta(c.status);
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="pulse-dot ${meta.pulseClass}"></span>
+                  <div>
+                    <div class="font-bold text-white">${c.name}</div>
+                    <div class="text-[11px] text-slate-400">${c.model} ${c.phone ? `• ${c.phone}` : ''}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-tech text-[11px] text-cyan-300">${c.ip}</span>
+                  <a href="${getRouterAccessUrl(c.ip)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] text-slate-200 hover:bg-slate-700">فتح ↗</a>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const modal = document.getElementById('towerDevicesModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    document.getElementById('towersGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-tower-id]');
+      if (btn) openTowerDevicesModal(btn.dataset.openTowerId);
+    });
+
+    document.getElementById('btnCloseTowerModal').addEventListener('click', () => {
+      document.getElementById('towerDevicesModal').classList.add('hidden');
+      document.getElementById('towerDevicesModal').classList.remove('flex');
+    });
+
+    document.getElementById('addTowerDeviceForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const t = TOWERS_DATA.find(x => x.id === activeTowerId);
+      if (!t) return;
+      if (!Array.isArray(t.devices)) t.devices = [];
+      t.devices.push({
+        id: 'ap_' + Date.now(),
+        name: document.getElementById('inpTdName').value.trim(),
+        ip: document.getElementById('inpTdIp').value.trim(),
+        model: document.getElementById('inpTdModel').value.trim(),
+        mode: document.getElementById('inpTdMode').value,
+        band: document.getElementById('inpTdBand').value,
+        freq: document.getElementById('inpTdFreq').value.trim()
+      });
+      try { localStorage.setItem(TOWERS_KEY, JSON.stringify(TOWERS_DATA)); } catch (ex) {}
+      e.target.reset();
+      document.getElementById('inpTdModel').value = 'Rocket Prism 5AC Gen2';
+      document.getElementById('inpTdFreq').value = '5500 MHz / Ch 100';
+      renderTowers();
+      openTowerDevicesModal(t.id);
+      showToast('تمت إضافة الجهاز إلى البرج');
+    });
+
+    document.getElementById('tdApList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-del-ap]');
+      if (!btn) return;
+      const t = TOWERS_DATA.find(x => x.id === activeTowerId);
+      if (!t || !Array.isArray(t.devices)) return;
+      t.devices = t.devices.filter(ap => ap.id !== btn.dataset.delAp);
+      try { localStorage.setItem(TOWERS_KEY, JSON.stringify(TOWERS_DATA)); } catch (ex) {}
+      renderTowers();
+      openTowerDevicesModal(t.id);
+      showToast('تم حذف الجهاز من البرج');
+    });
+
+    // Edit Distributor (PIN, Phone, Zone, Permissions)
+    let editingDistId = null;
+
+    function openEditDistributorModal(memberId) {
+      if (currentRole !== 'manager') {
+        showToast('تعديل الموزعين متاح في وضع المدير فقط');
+        return;
+      }
+      const m = teamMembers.find(x => x.id === memberId);
+      if (!m) return;
+      editingDistId = memberId;
+      const p = m.perms || { canAdd: true, canEdit: true, canDist: true, canDelete: false };
+
+      document.getElementById('edDistTitle').textContent = `تعديل الموزع: ${m.name}`;
+      document.getElementById('edDistPhone').value = m.phone || '';
+      document.getElementById('edDistZone').value = m.zone || '';
+      document.getElementById('edDistPass').value = m.password || '';
+      document.getElementById('edPermAdd').checked = Boolean(p.canAdd);
+      document.getElementById('edPermEdit').checked = Boolean(p.canEdit);
+      document.getElementById('edPermDist').checked = Boolean(p.canDist);
+      document.getElementById('edPermDel').checked = Boolean(p.canDelete);
+
+      const modal = document.getElementById('editDistributorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditDistributorModal() {
+      document.getElementById('editDistributorModal').classList.add('hidden');
+      document.getElementById('editDistributorModal').classList.remove('flex');
+      editingDistId = null;
+    }
+
+    document.getElementById('btnCloseEdDist').addEventListener('click', closeEditDistributorModal);
+    document.getElementById('btnCancelEdDist').addEventListener('click', closeEditDistributorModal);
+
+    document.getElementById('editDistributorForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const m = teamMembers.find(x => x.id === editingDistId);
+      if (!m) return;
+      m.phone = document.getElementById('edDistPhone').value.trim();
+      m.zone = document.getElementById('edDistZone').value.trim();
+      m.password = document.getElementById('edDistPass').value.trim();
+      m.perms = {
+        canAdd: document.getElementById('edPermAdd').checked,
+        canEdit: document.getElementById('edPermEdit').checked,
+        canDist: document.getElementById('edPermDist').checked,
+        canDelete: document.getElementById('edPermDel').checked
+      };
+      saveTeamMembers();
+      closeEditDistributorModal();
+      renderTeamMembers();
+      showToast(`تم تحديث بيانات وصلاحيات ${m.name}`);
+    });
 
     // Initial Render
     renderAll();
