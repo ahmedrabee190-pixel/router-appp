@@ -451,6 +451,10 @@
             <h2 class="text-sm font-semibold text-white">خريطة مواقع الراوترات (GPS & القمر الصناعي)</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btnToggleTowerPaths" class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 px-2.5 py-1 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/30" title="إظهار أو إخفاء مسارات الربط بين الأبراج والعملاء">
+              <i data-lucide="git-commit-horizontal" class="h-3.5 w-3.5"></i>
+              <span>مسارات الأبراج</span>
+            </button>
             <button id="btnManualPinMode" class="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-300 transition hover:bg-amber-500/25" title="اضغط ثم اختر أي نقطة على الخريطة يدويًا">
               <i data-lucide="mouse-pointer-click" class="h-3.5 w-3.5"></i>
               <span>تحديد يدوي</span>
@@ -1449,17 +1453,11 @@
           <input id="inpLoginUser" type="text" required value="admin" class="font-mono-tech w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1 block text-xs font-medium text-slate-300">كلمة المرور / رمز الدخول</label>
-          <input id="inpLoginPass" type="password" required value="1234" class="font-mono-tech w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+          <label class="mb-1 block text-xs font-medium text-slate-300">الرقم السري للدخول</label>
+          <input id="inpLoginPass" type="password" inputmode="numeric" required value="" placeholder="أدخل الرقم السري" class="font-mono-tech w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
         </div>
 
-        <p id="loginError" class="hidden text-xs text-rose-400">بيانات الدخول غير صحيحة لهذا الوضع.</p>
-
-        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-[11px] text-slate-300 space-y-1">
-          <div class="font-semibold text-cyan-300">بيانات الدخول التجريبية:</div>
-          <div>• <span class="font-semibold text-white">وضع المدير:</span> <span class="font-mono-tech text-slate-300">admin / 1234</span> (صلاحيات كاملة)</div>
-          <div>• <span class="font-semibold text-white">وضع المشرف:</span> <span class="font-mono-tech text-slate-300">supervisor / 0000</span> (مراقبة ومتابعة)</div>
-        </div>
+        <p id="loginError" class="hidden text-xs text-rose-400">الرقم السري أو اسم المستخدم غير صحيح.</p>
 
         <button type="submit" class="w-full rounded-xl bg-cyan-500 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-400">
           دخول للوحة التحكم
@@ -1503,7 +1501,14 @@
     let selectedRouterId = null;
 
     // Leaflet Map setup
-    const map = L.map('map', { zoomControl: true }).setView([30.911966, 30.485534], 14);
+    const map = L.map('map', {
+      zoomControl: true,
+      preferCanvas: true,
+      zoomSnap: 0.5,
+      zoomDelta: 0.5,
+      wheelPxPerZoomLevel: 90
+    }).setView([30.911966, 30.485534], 15);
+    L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(map);
 
     const satelliteLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -1534,6 +1539,8 @@
     roadsOverlay.addTo(map);
     placesLabelsOverlay.addTo(map);
     const markersLayer = L.layerGroup().addTo(map);
+    const towerPathsLayer = L.layerGroup().addTo(map);
+    let showTowerPaths = true;
 
     function loadRouters() {
       try {
@@ -1729,6 +1736,50 @@
 
     function renderMap(list) {
       markersLayer.clearLayers();
+      towerPathsLayer.clearLayers();
+
+      // Draw Towers & Client-to-Tower Links when enabled
+      if (showTowerPaths && typeof TOWERS_DATA !== 'undefined' && TOWERS_DATA.length > 0) {
+        TOWERS_DATA.forEach(t => {
+          const towerMarker = L.circleMarker([t.lat, t.lng], {
+            radius: 12,
+            fillColor: '#06B6D4',
+            color: '#FFFFFF',
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 0.95
+          });
+          towerMarker.bindTooltip(`برج: ${t.name}`, { direction: 'top', offset: [0, -8] });
+          towerMarker.bindPopup(`
+            <div dir="rtl" class="min-w-[180px] space-y-1.5 text-right font-sans">
+              <div class="text-xs font-bold text-cyan-300">📡 ${t.name}</div>
+              <div class="text-[11px] text-slate-300">${t.sector}</div>
+              <div class="font-mono-tech text-[11px] text-slate-400">IP: ${t.ip}</div>
+            </div>
+          `);
+          towerPathsLayer.addLayer(towerMarker);
+        });
+
+        list.forEach(r => {
+          let nearest = TOWERS_DATA[0];
+          let minD = haversineMeters(r.lat, r.lng, nearest.lat, nearest.lng);
+          TOWERS_DATA.slice(1).forEach(t => {
+            const d = haversineMeters(r.lat, r.lng, t.lat, t.lng);
+            if (d < minD) { minD = d; nearest = t; }
+          });
+          const meta = getStatusMeta(r.status);
+          const deg = calcBearing(r.lat, r.lng, nearest.lat, nearest.lng);
+          const line = L.polyline([[r.lat, r.lng], [nearest.lat, nearest.lng]], {
+            color: meta.color,
+            weight: 2.5,
+            opacity: 0.85,
+            dashArray: r.status === 'offline' ? '4, 6' : '8, 5'
+          });
+          line.bindTooltip(`${r.name} ← ${nearest.name} (${formatDist(minD)} • ${deg}°)`, { sticky: true });
+          towerPathsLayer.addLayer(line);
+        });
+      }
+
       list.forEach(r => {
         const meta = getStatusMeta(r.status);
         const marker = L.circleMarker([r.lat, r.lng], {
@@ -2088,7 +2139,8 @@
           <div id="${areaSpanId}" class="text-[11px] font-medium text-emerald-300">جارٍ جلب اسم المنطقة...</div>
           <div class="font-mono-tech text-[11px] text-slate-300">${lat.toFixed(5)}, ${lng.toFixed(5)}${accuracy ? ` (±${Math.round(accuracy)}م)` : ''}</div>
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <button onclick="openAddAtCoords(${lat}, ${lng})" class="rounded bg-cyan-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 hover:bg-cyan-400">+ إضافة راوتر هنا</button>
+            <button onclick="openAddAtCoords(${lat}, ${lng})" class="rounded bg-cyan-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 hover:bg-cyan-400">+ راوتر هنا</button>
+            <button onclick="openAddTowerAtCoords(${lat}, ${lng})" class="rounded bg-emerald-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 hover:bg-emerald-400">+ برج هنا</button>
             <button onclick="measureFromCoords(${lat}, ${lng})" class="rounded bg-indigo-500/25 px-2 py-1 text-[11px] text-indigo-200 hover:bg-indigo-500/35">قياس المسار</button>
             <a href="${getGoogleEarthUrl(lat, lng)}" target="_blank" rel="noopener noreferrer" class="rounded bg-emerald-500/20 px-2 py-1 text-[11px] text-emerald-300">Google Earth</a>
           </div>
@@ -2113,6 +2165,22 @@
         return '';
       }
     }
+
+    window.openAddTowerAtCoords = function(lat, lng) {
+      switchView('towers');
+      document.getElementById('inpTowerCoords').value = `${Number(lat).toFixed(6)}, ${Number(lng).toFixed(6)}`;
+      setTimeout(() => document.getElementById('inpTowerName').focus(), 150);
+    };
+
+    document.getElementById('btnToggleTowerPaths').addEventListener('click', () => {
+      showTowerPaths = !showTowerPaths;
+      const btn = document.getElementById('btnToggleTowerPaths');
+      btn.className = showTowerPaths
+        ? 'inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 px-2.5 py-1 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/30'
+        : 'inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-400 transition hover:text-white';
+      renderMap(getFilteredRouters());
+      showToast(showTowerPaths ? 'تم إظهار مسارات الأبراج والعملاء' : 'تم إخفاء مسارات الأبراج');
+    });
 
     window.openAddAtCoords = function(lat, lng) {
       document.getElementById('inpLat').value = Number(lat).toFixed(6);
@@ -2716,7 +2784,8 @@
       try { localStorage.setItem(TOWERS_KEY, JSON.stringify(TOWERS_DATA)); } catch (ex) {}
       e.target.reset();
       renderTowers();
-      showToast('تمت إضافة البرج بنجاح');
+      renderMap(getFilteredRouters());
+      showToast('تمت إضافة البرج ورسم مساراته على الخريطة');
     });
 
     document.getElementById('btnOpenSidebar').addEventListener('click', openMobileSidebar);
@@ -3625,7 +3694,8 @@
         ? 'rounded-lg bg-amber-500/20 border border-amber-500/30 py-2 text-xs font-bold text-amber-300 transition'
         : 'rounded-lg border border-transparent py-2 text-xs font-medium text-slate-400 transition hover:text-white';
       document.getElementById('inpLoginUser').value = isMgr ? 'admin' : 'supervisor';
-      document.getElementById('inpLoginPass').value = isMgr ? securityPin : '0000';
+      document.getElementById('inpLoginPass').value = '';
+      document.getElementById('inpLoginPass').focus();
       document.getElementById('loginError').classList.add('hidden');
     }
 
@@ -3665,15 +3735,11 @@
       showToast('تم تسجيل الخروج');
     });
 
-    // Restore session if already logged in
-    try {
-      const savedRole = localStorage.getItem(SESSION_KEY);
-      if (savedRole === 'manager' || savedRole === 'supervisor') {
-        document.getElementById('loginModal').classList.add('hidden');
-        document.getElementById('loginModal').classList.remove('flex');
-        setRole(savedRole);
-      }
-    } catch (ex) {}
+    // Always prompt for Secret PIN on every site open
+    setTimeout(() => {
+      const passInp = document.getElementById('inpLoginPass');
+      if (passInp) passInp.focus();
+    }, 150);
 
     // Manager-Only Team Management (Supervisors & Distributors)
     const TEAM_KEY = 'noc_team_members_v2';
